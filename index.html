@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design System — DSM Fatec Jacareí</title>
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    body{padding:40px 24px}
+    .container{max-width:960px;margin:0 auto}
+    h1{font-size:2rem;margin-bottom:.4rem}
+    .sub{color:var(--text-secondary);font-size:.9rem;margin-bottom:3rem;border-bottom:1px solid var(--border-color);padding-bottom:1.5rem}
+    .section-title{font-size:.8rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:2px;margin:3rem 0 1.5rem}
+    .demo-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+    .demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:1rem}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Design System</h1>
+  <p class="sub">ISW031 — Design Digital · DSM Fatec Jacareí · Componentes reutilizáveis</p>
+
+  <!-- Botões -->
+  <div class="section-title">Botões</div>
+  <div class="demo-row">
+    <button class="btn btn-primary">Primário</button>
+    <button class="btn btn-success">Sucesso</button>
+    <button class="btn btn-danger">Perigo</button>
+    <button class="btn btn-outline">Outline</button>
+    <button class="btn btn-ghost">Ghost</button>
+    <button class="btn btn-primary" disabled>Desativado</button>
+  </div>
+  <div class="demo-row">
+    <button class="btn btn-primary btn-sm">Pequeno</button>
+    <button class="btn btn-primary">Médio</button>
+    <button class="btn btn-primary btn-lg">Grande</button>
+  </div>
+
+  <!-- Badges -->
+  <div class="section-title">Badges</div>
+  <div class="demo-row">
+    <span class="badge badge-primary">Primário</span>
+    <span class="badge badge-success">Sucesso</span>
+    <span class="badge badge-warning">Atenção</span>
+    <span class="badge badge-danger">Erro</span>
+    <span class="badge badge-gray">Neutro</span>
+  </div>
+
+  <!-- Alertas -->
+  <div class="section-title">Alertas</div>
+  <div class="alert alert-info"><span class="alert-icon">ℹ️</span><div><div class="alert-title">Informação</div><p>Este é um alerta informativo para o usuário.</p></div></div>
+  <div class="alert alert-success"><span class="alert-icon">✅</span><div><div class="alert-title">Sucesso</div><p>Operação realizada com sucesso!</p></div></div>
+  <div class="alert alert-warning"><span class="alert-icon">⚠️</span><div><div class="alert-title">Atenção</div><p>Revise os dados antes de prosseguir.</p></div></div>
+  <div class="alert alert-danger"><span class="alert-icon">❌</span><div><div class="alert-title">Erro</div><p>Não foi possível completar a operação.</p></div></div>
+
+  <!-- Cards -->
+  <div class="section-title">Cards</div>
+  <div class="demo-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Card Básico</div><div class="card-subtitle">Subtítulo do card</div></div>
+      <div class="card-body"><p style="font-size:.9rem;color:var(--text-secondary)">Conteúdo do card com informações relevantes para o usuário.</p></div>
+      <div class="card-footer"><button class="btn btn-primary btn-sm">Ação</button></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div style="display:flex;justify-content:space-between;align-items:center"><div class="card-title">Com Badge</div><span class="badge badge-success">Ativo</span></div></div>
+      <div class="card-body"><p style="font-size:.9rem;color:var(--text-secondary)">Card com badge de status no cabeçalho.</p></div>
+      <div class="card-footer" style="display:flex;gap:.5rem"><button class="btn btn-outline btn-sm">Cancelar</button><button class="btn btn-primary btn-sm">Confirmar</button></div>
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <div class="section-title">Formulário</div>
+  <div style="max-width:480px">
+    <div class="form-group"><label class="form-label">Nome completo</label><input type="text" class="form-control" placeholder="Seu nome"></div>
+    <div class="form-group"><label class="form-label">E-mail</label><input type="email" class="form-control" placeholder="seu@email.com"><span class="form-hint">Nunca compartilharemos seu e-mail.</span></div>
+    <div class="form-group"><label class="form-label">Campo com erro</label><input type="text" class="form-control error" value="valor inválido"><span class="form-error">Este campo é obrigatório.</span></div>
+    <button class="btn btn-primary btn-full" style="margin-top:.5rem">Enviar</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="section-title">Modal</div>
+  <button class="btn btn-primary" onclick="document.getElementById('modal').style.display='flex'">Abrir Modal</button>
+  <div class="modal-overlay" id="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal">
+      <div class="modal-header"><span class="modal-title">Confirmar ação</span><button class="modal-close" onclick="document.getElementById('modal').style.display='none'">✕</button></div>
+      <div class="modal-body"><p style="color:var(--text-secondary)">Tem certeza que deseja realizar esta ação? Esta operação não pode ser desfeita.</p></div>
+      <div class="modal-footer"><button class="btn btn-outline" onclick="document.getElementById('modal').style.display='none'">Cancelar</button><button class="btn btn-danger" onclick="document.getElementById('modal').style.display='none'">Confirmar</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
